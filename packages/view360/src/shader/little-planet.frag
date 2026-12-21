@@ -4,6 +4,7 @@ uniform sampler2D uTexture;
 uniform float uYaw;
 uniform float uPitch;
 uniform float uZoom;
+uniform float uAspect;
 
 varying highp vec2 vUV;
 
@@ -19,7 +20,8 @@ vec2 toStereographicUV(in vec2 uv, in vec2 center) {
   // Central point (x: 0 ~ 2*PI, y: -PI/2 ~ PI/2)
   vec2 central = (center * 2. - 1.) * vec2(PI, PI_2) + vec2(PI, 0);
 
-  float x = texLatLon.x;
+  // Match the horizontal scale to the vertical scale in screen pixels.
+  float x = texLatLon.x * uAspect * 0.5;
   float y = texLatLon.y;
 
   float rou = sqrt(x * x + y * y);
