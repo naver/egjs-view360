@@ -49,7 +49,8 @@ class LittlePlanetProjection extends Projection {
       uTexture: new UniformTexture2D(ctx, texture),
       uYaw: new UniformFloat(0),
       uPitch: new UniformFloat(0.5),
-      uZoom: new UniformFloat(1)
+      uZoom: new UniformFloat(1),
+      uAspect: new UniformFloat(1)
     };
 
     const geometry = new PlaneGeometry();
@@ -65,6 +66,14 @@ class LittlePlanetProjection extends Projection {
       // Range from 0 ~ 1
       uniforms.uPitch.val = (camera.pitch / 180) + 0.5;
       uniforms.uZoom.val = camera.zoom;
+
+      const aspect = camera.aspect;
+      const projectionAspect = aspect > 0 && isFinite(aspect) ? aspect : 1;
+
+      if (uniforms.uAspect.val !== projectionAspect) {
+        uniforms.uAspect.val = projectionAspect;
+        uniforms.uAspect.needsUpdate = true;
+      }
 
       uniforms.uYaw.needsUpdate = true;
       uniforms.uPitch.needsUpdate = true;
